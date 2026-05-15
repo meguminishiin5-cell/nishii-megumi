@@ -1,0 +1,49 @@
+---
+layout: base.njk
+title: 徒然日記
+permalink: /diary/
+---
+<div class="page-hero">
+  <p class="page-kicker">Diary &amp; Essays</p>
+  <h1 class="page-title">徒然日記</h1>
+  <p class="page-desc">日常のこと、考えたこと、感じたこと。書きたいままに。</p>
+</div>
+<div class="main-narrow">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" type="text" id="search" placeholder="キーワードで探す..." oninput="fa()">
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.5rem;border-bottom:0.5px solid var(--line);padding-bottom:1.2rem;" id="tf">
+    <span class="hashtag tag-diary active" onclick="ft(this,'all')">#すべて</span>
+    <span class="hashtag tag-diary" onclick="ft(this,'変化')">#変化</span>
+    <span class="hashtag tag-diary" onclick="ft(this,'思索')">#思索</span>
+    <span class="hashtag tag-diary" onclick="ft(this,'日常')">#日常</span>
+    <span class="hashtag tag-diary" onclick="ft(this,'愛')">#愛</span>
+    <span class="hashtag tag-diary" onclick="ft(this,'アイデンティティ')">#アイデンティティ</span>
+  </div>
+  <div style="border-top:0.5px solid var(--line);">
+    {% for item in collections.diary | reverse %}
+    <div class="diary-entry" data-tags="{{ item.data.tags_display | join(' ') }}">
+      <div style="display:flex;align-items:baseline;gap:1rem;margin-bottom:0.8rem;">
+        <span style="font-family:var(--mono);font-size:10px;letter-spacing:0.15em;color:var(--diary);">{{ item.date | dateFormat }}</span>
+        {% if item.data.subtitle %}<span style="font-family:var(--disp);font-size:11px;font-style:italic;color:var(--ink-4);">{{ item.data.subtitle }}</span>{% endif %}
+      </div>
+      <a href="{{ item.url }}" style="text-decoration:none;display:block;">
+        <p style="font-family:var(--jp);font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:0.5rem;line-height:1.6;">{{ item.data.title }}</p>
+      </a>
+      {% if item.data.excerpt %}<p style="font-family:var(--jp);font-size:13.5px;font-weight:300;line-height:2;color:var(--ink-2);">{{ item.data.excerpt }}</p>{% endif %}
+      {% if item.data.tags_display %}
+      <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.8rem;">
+        {% for t in item.data.tags_display %}<span class="hashtag tag-diary">#{{ t }}</span>{% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  <p class="no-results" id="nr">該当する記事が見つかりませんでした。</p>
+</div>
+<script>
+let at='all';
+function ft(el,tag){at=tag;document.querySelectorAll('#tf .hashtag').forEach(h=>h.classList.remove('active'));el.classList.add('active');fa();}
+function fa(){const q=document.getElementById('search').value.toLowerCase();let v=0;document.querySelectorAll('.diary-entry').forEach(e=>{const m=(at==='all'||e.dataset.tags.includes(at))&&(!q||e.textContent.toLowerCase().includes(q));e.style.display=m?'':'none';if(m)v++;});document.getElementById('nr').style.display=v===0?'block':'none';}
+</script>

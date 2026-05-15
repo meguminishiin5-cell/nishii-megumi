@@ -1,0 +1,54 @@
+---
+layout: base.njk
+title: ひとりごと
+permalink: /hitorigoto/
+---
+<div class="page-hero">
+  <p class="page-kicker">Notes</p>
+  <h1 class="page-title">ひとりごと</h1>
+  <p class="page-desc">思いついたこと、ぽろっと。長くなれば日記になる。</p>
+</div>
+<div class="main">
+  <div style="max-width:520px;margin:0 auto;">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" type="text" id="search" placeholder="キーワードで探す..." oninput="fa()">
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.5rem;" id="tf">
+      <span class="hashtag tag-hitorigoto active" onclick="ft(this,'all')">#すべて</span>
+      <span class="hashtag tag-hitorigoto" onclick="ft(this,'アイデア')">#アイデア</span>
+      <span class="hashtag tag-hitorigoto" onclick="ft(this,'コピー')">#コピー</span>
+      <span class="hashtag tag-hitorigoto" onclick="ft(this,'気づき')">#気づき</span>
+      <span class="hashtag tag-hitorigoto" onclick="ft(this,'旅')">#旅</span>
+    </div>
+    <div class="feed" id="feed">
+      {% for item in collections.hitorigoto | reverse %}
+      <div class="post" data-tags="{{ item.data.tags_display | join(' ') }}">
+        <div class="post-col">
+          <div class="post-avatar">
+            <img src="/img/portrait.jpg" alt="M" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <span class="post-avatar-i" style="display:none;">M</span>
+          </div>
+          <div class="post-thread-line"></div>
+        </div>
+        <div class="post-right">
+          <div class="post-header">
+            <span class="post-name">ニシイメグミ</span>
+            <span class="post-date">{{ item.date | dateFormat }}</span>
+          </div>
+          <p class="post-body">{{ item.data.body | safe }}</p>
+          {% if item.data.tags_display %}
+          <div class="post-tags">{% for t in item.data.tags_display %}<span class="post-tag">#{{ t }}</span>{% endfor %}</div>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="no-results" id="nr">該当するものが見つかりませんでした。</p>
+  </div>
+</div>
+<script>
+let at='all';
+function ft(el,tag){at=tag;document.querySelectorAll('#tf .hashtag').forEach(h=>h.classList.remove('active'));el.classList.add('active');fa();}
+function fa(){const q=document.getElementById('search').value.toLowerCase();let v=0;document.querySelectorAll('.post').forEach(e=>{const m=(at==='all'||e.dataset.tags.includes(at))&&(!q||e.textContent.toLowerCase().includes(q));e.style.display=m?'flex':'none';if(m)v++;});document.getElementById('nr').style.display=v===0?'block':'none';}
+</script>

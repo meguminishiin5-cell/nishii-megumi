@@ -1,0 +1,43 @@
+---
+layout: base.njk
+title: 鑑賞棚
+permalink: /books/
+---
+<div class="page-hero">
+  <p class="page-kicker">Books &amp; Films</p>
+  <h1 class="page-title">鑑賞棚</h1>
+  <p class="page-desc">読んだ本、観た映画の記録。内容よりも、それが私の中で何を動かしたかを書く。</p>
+</div>
+<div class="main" style="max-width:700px;">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" type="text" id="search" placeholder="タイトル・キーワードで探す..." oninput="fa()">
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.5rem;" id="tf">
+    <span class="hashtag tag-books active" onclick="ft(this,'all')">#すべて</span>
+    <span class="hashtag tag-books" onclick="ft(this,'本')">#本</span>
+    <span class="hashtag tag-books" onclick="ft(this,'映画')">#映画</span>
+  </div>
+  <div style="border-top:0.5px solid var(--line);" id="entries">
+    {% for item in collections.books | reverse %}
+    <div class="book-item" data-tags="{{ item.data.tags_display | join(' ') }}">
+      <div class="book-spine">{{ item.data.spine | default(item.data.title) }}</div>
+      <div>
+        {% if item.data.tags_display %}
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.6rem;">{% for t in item.data.tags_display %}<span class="hashtag tag-books">#{{ t }}</span>{% endfor %}</div>
+        {% endif %}
+        <p class="book-title-main">{{ item.data.title }}</p>
+        {% if item.data.author %}<p class="book-author">{{ item.data.author }}</p>{% endif %}
+        {% if item.data.excerpt %}<p class="book-note">{{ item.data.excerpt }}</p>{% endif %}
+        {% if item.data.stars %}<p class="book-stars">{{ item.data.stars }}</p>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="no-results" id="nr">該当するものが見つかりませんでした。</p>
+</div>
+<script>
+let at='all';
+function ft(el,tag){at=tag;document.querySelectorAll('#tf .hashtag').forEach(h=>h.classList.remove('active'));el.classList.add('active');fa();}
+function fa(){const q=document.getElementById('search').value.toLowerCase();let v=0;document.querySelectorAll('.book-item').forEach(e=>{const m=(at==='all'||e.dataset.tags.includes(at))&&(!q||e.textContent.toLowerCase().includes(q));e.style.display=m?'grid':'none';if(m)v++;});document.getElementById('nr').style.display=v===0?'block':'none';}
+</script>

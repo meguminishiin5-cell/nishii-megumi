@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% if title %}{{ title }} · {% endif %}ニシイメグミ</title>
+<meta name="description" content="Everything inside my head">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<div class="topbar">
+  <a href="/" class="tb-brand">
+    <div class="tb-name">ニシイメグミ</div>
+    <div class="tb-sub">Everything inside my head</div>
+  </a>
+  <nav class="tb-nav">
+    <a href="/diary/" {% if page.url == "/diary/" %}class="active"{% endif %}>徒然日記</a>
+    <a href="/prose/" {% if page.url == "/prose/" %}class="active"{% endif %}>散文集</a>
+    <a href="/travel/" {% if page.url == "/travel/" %}class="active"{% endif %}>日本一周録</a>
+    <a href="/books/" {% if page.url == "/books/" %}class="active"{% endif %}>鑑賞棚</a>
+    <a href="/hitorigoto/" {% if page.url == "/hitorigoto/" %}class="active"{% endif %}>ひとりごと</a>
+    <a href="/about/" {% if page.url == "/about/" %}class="active"{% endif %}>ニシイメグミ</a>
+  </nav>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</div>
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="/diary/" {% if page.url == "/diary/" %}class="active"{% endif %}>徒然日記</a>
+  <a href="/prose/" {% if page.url == "/prose/" %}class="active"{% endif %}>散文集</a>
+  <a href="/travel/" {% if page.url == "/travel/" %}class="active"{% endif %}>日本一周録</a>
+  <a href="/books/" {% if page.url == "/books/" %}class="active"{% endif %}>鑑賞棚</a>
+  <a href="/hitorigoto/" {% if page.url == "/hitorigoto/" %}class="active"{% endif %}>ひとりごと</a>
+  <a href="/about/" {% if page.url == "/about/" %}class="active"{% endif %}>ニシイメグミ</a>
+</nav>
+{{ content }}
+<footer class="footer">
+  <div><div class="f-name">ニシイメグミ</div><div class="f-sub">Everything inside my head</div></div>
+  <span class="f-copy">© 2026</span>
+</footer>
+<script>
+function toggleMenu(){const n=document.getElementById('mobile-nav');n.classList.toggle('open');}
+document.addEventListener('click',function(e){const n=document.getElementById('mobile-nav');const h=document.querySelector('.hamburger');if(n.classList.contains('open')&&!n.contains(e.target)&&!h.contains(e.target)){n.classList.remove('open');}});
+</script>
+</body>
+</html>

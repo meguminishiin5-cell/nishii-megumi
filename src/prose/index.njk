@@ -1,0 +1,23 @@
+---
+layout: base.njk
+title: 散文集
+permalink: /prose/
+---
+<div class="page-hero">
+  <p class="page-kicker">Prose &amp; Poetry</p>
+  <h1 class="page-title">散文集</h1>
+  <p class="page-desc">研ぎ澄ました言葉たち。いつか絵を添えて冊子にしたい。</p>
+</div>
+<div class="main-narrow">
+  <div style="border-top:0.5px solid var(--line);">
+    {% for item in collections.prose | reverse %}
+    <div style="padding:1.8rem 0;border-bottom:0.5px solid var(--line);">
+      <span style="font-family:var(--mono);font-size:9px;letter-spacing:0.18em;color:var(--prose);">{{ item.date | dateFormat }}</span>
+      <a href="{{ item.url }}" style="text-decoration:none;display:block;margin-top:0.4rem;">
+        <p style="font-family:var(--disp);font-size:1.1rem;font-style:italic;color:var(--ink);margin-bottom:0.3rem;">{{ item.data.title }}</p>
+      </a>
+      {% if item.data.excerpt %}<p style="font-family:var(--jp);font-size:13px;font-weight:300;line-height:1.9;color:var(--ink-2);">{{ item.data.excerpt }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>

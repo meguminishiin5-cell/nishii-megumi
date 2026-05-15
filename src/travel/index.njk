@@ -1,0 +1,45 @@
+---
+layout: base.njk
+title: 日本一周録
+permalink: /travel/
+---
+<div class="page-hero">
+  <p class="page-kicker">Journey around Japan</p>
+  <h1 class="page-title">日本一周録</h1>
+  <p class="page-desc">旅の記録と、泊まった宿。場所ではなく、その場所で動いた内側を書く。</p>
+</div>
+<div class="main">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" type="text" id="search" placeholder="地名・キーワードで探す..." oninput="fa()">
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.5rem;" id="tf">
+    <span class="hashtag tag-travel active" onclick="ft(this,'all')">#すべて</span>
+    <span class="hashtag tag-travel" onclick="ft(this,'旅記録')">#旅記録</span>
+    <span class="hashtag tag-travel" onclick="ft(this,'宿紹介')">#宿紹介</span>
+  </div>
+  <div class="travel-grid" id="entries">
+    {% for item in collections.travel | reverse %}
+    <div class="travel-card" data-tags="{{ item.data.tags_display | join(' ') }}" onclick="location.href='{{ item.url }}'">
+      <div class="travel-card-img">
+        {% if item.data.image %}<img src="{{ item.data.image }}" alt="{{ item.data.title }}">
+        {% else %}<span class="travel-card-img-label">写真のための余白</span>{% endif %}
+      </div>
+      <div class="travel-card-body">
+        {% if item.data.tags_display %}
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">{% for t in item.data.tags_display %}<span class="hashtag tag-travel">#{{ t }}</span>{% endfor %}</div>
+        {% endif %}
+        <p class="entry-title">{{ item.data.title }}</p>
+        {% if item.data.excerpt %}<p class="entry-excerpt">{{ item.data.excerpt }}</p>{% endif %}
+        <span class="entry-date">{{ item.date | dateFormat }}</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="no-results" id="nr">該当する記録が見つかりませんでした。</p>
+</div>
+<script>
+let at='all';
+function ft(el,tag){at=tag;document.querySelectorAll('#tf .hashtag').forEach(h=>h.classList.remove('active'));el.classList.add('active');fa();}
+function fa(){const q=document.getElementById('search').value.toLowerCase();let v=0;document.querySelectorAll('.travel-card').forEach(e=>{const m=(at==='all'||e.dataset.tags.includes(at))&&(!q||e.textContent.toLowerCase().includes(q));e.style.display=m?'':'none';if(m)v++;});document.getElementById('nr').style.display=v===0?'block':'none';}
+</script>

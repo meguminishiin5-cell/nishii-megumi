@@ -1,0 +1,104 @@
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/nishii-megumi
+  branch: main
+
+media_folder: src/img
+public_folder: /img
+locale: ja
+
+collections:
+  - name: diary
+    label: 徒然日記
+    folder: src/diary
+    create: true
+    slug: "{{year}}{{month}}{{day}}-{{slug}}"
+    fields:
+      - {label: タイトル,   name: title,    widget: string}
+      - {label: 日付,       name: date,     widget: datetime, format: "YYYY-MM-DD"}
+      - {label: サブタイトル, name: subtitle, widget: string,   required: false}
+      - {label: 抜粋,       name: excerpt,  widget: string,   required: false}
+      - {label: 本文,       name: body,     widget: markdown}
+      - label: ハッシュタグ
+        name: tags_display
+        widget: select
+        multiple: true
+        required: false
+        options: [変化, 思索, 日常, 愛, アイデンティティ, はじまり, 旅, 人]
+      - {label: layout,        name: layout,        widget: hidden, default: article.njk}
+      - {label: tags,          name: tags,          widget: hidden, default: [diary]}
+      - {label: section_label, name: section_label, widget: hidden, default: 徒然日記}
+
+  - name: prose
+    label: 散文集
+    folder: src/prose
+    create: true
+    slug: "{{year}}{{month}}{{day}}-{{slug}}"
+    fields:
+      - {label: タイトル, name: title,   widget: string}
+      - {label: 日付,     name: date,    widget: datetime, format: "YYYY-MM-DD"}
+      - {label: 抜粋,     name: excerpt, widget: string,   required: false}
+      - {label: 本文,     name: body,    widget: markdown}
+      - {label: layout,        name: layout,        widget: hidden, default: article.njk}
+      - {label: tags,          name: tags,          widget: hidden, default: [prose]}
+      - {label: section_label, name: section_label, widget: hidden, default: 散文集}
+
+  - name: travel
+    label: 日本一周録
+    folder: src/travel
+    create: true
+    slug: "{{year}}{{month}}{{day}}-{{slug}}"
+    fields:
+      - {label: タイトル, name: title,   widget: string}
+      - {label: 日付,     name: date,    widget: datetime, format: "YYYY-MM-DD"}
+      - {label: 抜粋,     name: excerpt, widget: string,   required: false}
+      - {label: 写真,     name: image,   widget: image,    required: false}
+      - {label: 本文,     name: body,    widget: markdown}
+      - label: ハッシュタグ
+        name: tags_display
+        widget: select
+        multiple: true
+        required: false
+        options: [旅記録, 宿紹介, 広島, 愛媛, 長崎, 福岡, 石垣, 熊本, 京都, 東京, 鳥取]
+      - {label: layout,        name: layout,        widget: hidden, default: article.njk}
+      - {label: tags,          name: tags,          widget: hidden, default: [travel]}
+      - {label: section_label, name: section_label, widget: hidden, default: 日本一周録}
+
+  - name: books
+    label: 鑑賞棚
+    folder: src/books
+    create: true
+    slug: "{{year}}{{month}}{{day}}-{{slug}}"
+    fields:
+      - {label: タイトル,     name: title,   widget: string}
+      - {label: 著者・監督,   name: author,  widget: string,   required: false}
+      - {label: 背表紙テキスト, name: spine, widget: string,   required: false}
+      - {label: 日付,         name: date,    widget: datetime, format: "YYYY-MM-DD"}
+      - {label: 感想,         name: excerpt, widget: text}
+      - {label: 評価,         name: stars,   widget: string,   required: false}
+      - label: ハッシュタグ
+        name: tags_display
+        widget: select
+        multiple: true
+        required: false
+        options: [本, 映画, 詩, 批評, ドキュメンタリー, エッセイ, 小説]
+      - {label: layout,        name: layout,        widget: hidden, default: article.njk}
+      - {label: tags,          name: tags,          widget: hidden, default: [books]}
+      - {label: section_label, name: section_label, widget: hidden, default: 鑑賞棚}
+
+  - name: hitorigoto
+    label: ひとりごと
+    folder: src/hitorigoto
+    create: true
+    slug: "{{year}}{{month}}{{day}}-{{slug}}"
+    fields:
+      - {label: タイトル, name: title, widget: string}
+      - {label: 日付,     name: date,  widget: datetime, format: "YYYY-MM-DD"}
+      - {label: 内容,     name: body,  widget: text}
+      - label: ハッシュタグ
+        name: tags_display
+        widget: select
+        multiple: true
+        required: false
+        options: [アイデア, コピー, 気づき, 旅, 読書, 映画]
+      - {label: tags, name: tags, widget: hidden, default: [hitorigoto]}

@@ -1,0 +1,18 @@
+---
+layout: base.njk
+---
+<div class="article-header">
+  <a href="/{{ page.filePathStem.split('/')[1] }}/" class="article-back">← 戻る</a>
+  <h1 class="article-title">{{ title }}</h1>
+  <div class="article-meta">
+    <span class="article-date">{{ date | dateFormat }}</span>
+    {% if tags_display %}
+    <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+      {% for t in tags_display %}
+      <span class="hashtag tag-{{ tags[0] }}">#{{ t }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+<div class="article-body">{{ content }}</div>

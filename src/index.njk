@@ -1,0 +1,42 @@
+---
+layout: base.njk
+---
+<section class="hero">
+  <!-- 写真: <img src="/img/hero.jpg" alt=""> にコメント解除 -->
+  <div class="hero-placeholder"><span class="hero-placeholder-label">ここに好きな写真を1枚</span></div>
+  <div class="hero-overlay"></div>
+  {% set latest = collections.diary[collections.diary.length - 1] %}
+  {% if latest %}
+  <div class="hero-content">
+    <p class="hero-kicker">徒然日記 · {{ latest.date | dateFormat }}</p>
+    <h1 class="hero-title">{{ latest.data.title }}</h1>
+    <a href="{{ latest.url }}" class="hero-cta">読む →</a>
+  </div>
+  {% endif %}
+</section>
+
+<div class="stream">
+  {% set allPosts = [] %}
+  {% for item in collections.diary %}{% set allPosts = allPosts.concat([item]) %}{% endfor %}
+  {% for item in collections.prose %}{% set allPosts = allPosts.concat([item]) %}{% endfor %}
+  {% for item in collections.travel %}{% set allPosts = allPosts.concat([item]) %}{% endfor %}
+  {% for item in collections.books %}{% set allPosts = allPosts.concat([item]) %}{% endfor %}
+
+  {% set sorted = allPosts | sort(true, false, 'date') %}
+  {% for item in sorted %}
+  {% if loop.index <= 8 %}
+  <div class="stream-item">
+    <div class="stream-meta">
+      <span class="stream-date">{{ item.date | dateFormat }}</span>
+      <span class="tag tag-{{ item.data.tags[0] }}">{{ item.data.section_label }}</span>
+    </div>
+    {% if item.data.image %}
+    <div class="stream-img"><img src="{{ item.data.image }}" alt="{{ item.data.title }}"></div>
+    {% endif %}
+    <a href="{{ item.url }}" class="stream-title">{{ item.data.title }}</a>
+    {% if item.data.excerpt %}<p class="stream-excerpt">{{ item.data.excerpt }}</p>{% endif %}
+    <a href="{{ item.url }}" class="stream-read tag-{{ item.data.tags[0] }}" style="color:inherit;opacity:0.7;">続きを読む →</a>
+  </div>
+  {% endif %}
+  {% endfor %}
+</div>
